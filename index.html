@@ -63,15 +63,6 @@
             gap: 15px;
         }
 
-        .header-right {
-            width: 160px;
-            display: flex;
-            justify-content: flex-end;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--color-oscuro);
-        }
-
         .btn {
             padding: 10px 22px;
             border-radius: var(--borde-redondeado);
@@ -168,7 +159,7 @@
         .nav-prev { left: 20px; }
         .nav-next { right: 20px; }
 
-        /* Anuncio central del precio con calificación */
+        /* Anuncio central del precio */
         .price-badge {
             position: absolute;
             top: 50%;
@@ -276,34 +267,6 @@
             color: #444;
         }
 
-        /* Reseñas de Huéspedes */
-        .reviews-section h3 {
-            font-size: 1.25rem;
-            margin-bottom: 15px;
-        }
-
-        .review-card {
-            background: var(--color-suave);
-            padding: 18px;
-            border-radius: var(--borde-redondeado);
-            margin-bottom: 12px;
-            border-left: 4px solid var(--color-primario);
-        }
-
-        .review-header {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 600;
-            font-size: 0.92rem;
-            margin-bottom: 6px;
-        }
-
-        .review-card p {
-            font-size: 0.9rem;
-            color: #444;
-            font-style: italic;
-        }
-
         /* COLUMNA DERECHA: RESERVACIÓN + MAPA */
         .booking-card {
             background: #ffffff;
@@ -361,15 +324,6 @@
             margin-bottom: 6px;
         }
 
-        .price-summary .total-row {
-            border-top: 1px solid #ddd;
-            padding-top: 8px;
-            margin-top: 8px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--color-oscuro);
-        }
-
         /* Mapa */
         .map-container {
             width: 100%;
@@ -395,69 +349,55 @@
             font-weight: 500;
         }
 
-        /* MODAL BIENVENIDA / ANFITRIONES */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.65);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+        /* 4. APARTADO AL FONDO: BIENVENIDA Y ANFITRIONES */
+        .hosts-section {
+            background-color: var(--color-suave);
+            border-top: 1px solid #e5e5e5;
+            padding: 65px 5%;
+            scroll-margin-top: 90px;
         }
 
-        .modal-content {
-            background-color: #fff;
-            padding: 35px;
+        .hosts-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
             border-radius: 16px;
-            max-width: 580px;
-            width: 100%;
-            position: relative;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.6rem;
-            cursor: pointer;
-            color: var(--color-gris);
-        }
-
-        .host-header {
-            display: flex;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 35px;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
         }
 
-        .host-avatar {
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
+        .host-photo-box img {
+            width: 100%;
+            height: 280px;
             object-fit: cover;
-            border: 2px solid var(--color-primario);
+            border-radius: 12px;
+            display: block;
+            background-color: #f0f0f0;
         }
 
-        .modal-content h3 {
-            color: var(--color-primario);
-            margin-top: 15px;
-            margin-bottom: 6px;
-            font-size: 1.1rem;
+        .host-info h2 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            color: var(--color-oscuro);
+        }
+
+        .host-info p {
+            color: #444444;
+            font-size: 1rem;
         }
 
         /* Responsivo */
         @media (max-width: 950px) {
             header { flex-direction: column; gap: 12px; }
-            .header-right { display: none; }
             .hero-gallery { grid-template-columns: 1fr; height: 85vh; }
             .main-content { grid-template-columns: 1fr; }
             .features-grid, .rules-list, .form-row { grid-template-columns: 1fr; }
+            .hosts-container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -469,9 +409,9 @@
             <a href="#" class="logo">
                 <img src="LOGO.jpg" alt="Arcadia Loft Logo">
             </a>
-            <button class="btn btn-bienvenida" onclick="abrirModal()">
+            <a href="#anfitriones" class="btn btn-bienvenida">
                 👋 Bienvenida y Anfitriones
-            </button>
+            </a>
         </div>
 
         <div class="header-center">
@@ -484,7 +424,7 @@
 
     <!-- GALERÍA DE 3 PANELES + FLECHAS + PRECIO -->
     <section class="hero-gallery" id="galeria" onmouseenter="pausarCarrusel()" onmouseleave="iniciarCarrusel()">
-        <button class="gallery-nav nav-prev" onclick="moverGaleria(-1)" title="Anterior">&#10094;</button>
+        <button type="button" class="gallery-nav nav-prev" onclick="moverGaleria(-1)" title="Anterior">&#10094;</button>
         
         <div class="gallery-panel">
             <img id="img-panel-1" src="Fachada.jpg" alt="Fachada Arcadia Loft">
@@ -496,7 +436,7 @@
             <img id="img-panel-3" src="Habitacion.jpg" alt="Habitación principal Arcadia Loft">
         </div>
 
-        <button class="gallery-nav nav-next" onclick="moverGaleria(1)" title="Siguiente">&#10095;</button>
+        <button type="button" class="gallery-nav nav-next" onclick="moverGaleria(1)" title="Siguiente">&#10095;</button>
 
         <!-- Anuncio central de precio -->
         <div class="price-badge">
@@ -509,7 +449,7 @@
     <!-- CONTENIDO PRINCIPAL DIVIDIDO -->
     <main class="main-content">
         
-        <!-- MITAD IZQUIERDA: CARACTERÍSTICAS, REGLAS Y RESEÑAS -->
+        <!-- MITAD IZQUIERDA: CARACTERÍSTICAS Y REGLAS -->
         <div>
             <h2 class="section-title">Arcadia Loft · Alojamiento entero</h2>
             <p class="subtitle">Espacio cómodo, climatizado y listo para recibirte con familia o amigos</p>
@@ -527,7 +467,7 @@
                     <h4>🍽️ Comedor y Microondas</h4>
                     <p>Mesa de madera para 4 personas con microondas y área práctica.</p>
                 </div>
-				<div class="feature-item">
+                <div class="feature-item">
                     <h4>🍹 Frigobar</h4>
                     <p>Frigobar para mantener bebidas frias y alimentos refrigerados.</p>
                 </div>
@@ -543,7 +483,7 @@
                     <h4>🔑 Cerradura Inteligente</h4>
                     <p>Coordinación ágil por WhatsApp para tu llegada y estancia, con llave de acceso.</p>
                 </div>
-				 <div class="feature-item">
+                <div class="feature-item">
                     <h4>⭐ Ubicación</h4>
                     <p>Ubicados cerca de Hostales del IRTRA, Xetulul, Xocomil, Pollo Campero, Subway, Dollarcity, Cafe Barista y más.</p>
                 </div>
@@ -559,7 +499,8 @@
                     <li>🐾 <strong>Mascotas:</strong> No se permiten</li>
                 </ul>
             </div>
-			
+        </div>
+            
         <!-- MITAD DERECHA: CALCULADORA DE RESERVA + MAPA -->
         <div>
             <!-- Formulario de Reservación -->
@@ -585,18 +526,23 @@
                         <option value="4 huéspedes">4 huéspedes</option>
                     </select>
                 </div>
-				
+                
                 <div class="price-summary">
                     <div>
                         <span id="detalle-noches">$60 USD x noche</span>
+                        <span id="subtotal-noches">$120 USD</span>
                     </div>
                     <div>
                         <span>Tarifa de limpieza</span>
                         <span style="color: #25D366; font-weight: 600;">$10 USD (Solicitar)</span>
                     </div>
+                    <div style="border-top: 1px solid #ddd; padding-top: 8px; margin-top: 8px; font-weight: 700;">
+                        <span>Total estimado</span>
+                        <span id="total-final">$120 USD</span>
+                    </div>
                 </div>
 
-                <button class="btn btn-reserva" style="width: 100%; padding: 14px;">
+                <button type="button" class="btn btn-reserva" style="width: 100%; padding: 14px;" onclick="enviarReservaWhatsApp()">
                     Reservar por WhatsApp con estas fechas
                 </button>
             </div>
@@ -618,237 +564,199 @@
             <div class="poi-list">
                 <span class="poi-tag">🎢 Parques IRTRA Retalhuleu (5 min)</span>
                 <span class="poi-tag">🛒 Supermercados y restaurantes (5 min)</span>
-				<span class="poi-tag">🏛️ Centro de Mazatenango (15 min)</span>
+                <span class="poi-tag">🏛️ Centro de Mazatenango (15 min)</span>
             </div>
         </div>
 
     </main>
 
-    <!-- MODAL DE BIENVENIDA: ANFITRIONES, MISIÓN Y VISIÓN -->
-    <div id="modalBienvenida" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="cerrarModal()">&times;</span>
-            <div class="host-header">
-                <img src="LOGO.jpg" alt="Arcadia Loft" class="host-avatar" style="object-fit: contain; background: #fff; padding: 4px;">
-                <div>
-                    <h2 style="font-size: 1.4rem;">¡Bienvenidos a Arcadia Loft!</h2>
-                    <p style="color: var(--color-gris); font-size: 0.9rem;">Atención personalizada · Respuesta rápida por WhatsApp</p>
-                </div>
+    <!-- =========================================================
+         APARTADO AL FONDO: BIENVENIDA Y ANFITRIONES
+         Coloca aquí abajo la ruta de tu foto y tu descripción
+         ========================================================= -->
+    <section class="hosts-section" id="anfitriones">
+        <div class="hosts-container">
+            <div class="host-photo-box">
+                <!-- REEMPLAZA "anfitriones.jpg" POR EL NOMBRE DE TU FOTO -->
+                <img src="anfitriones.jpg" alt="Foto de los anfitriones de Arcadia Loft">
             </div>
-            <p>¿Vienes a los parques del IRTRA? Quédate en este loft acogedor y tranquilo, el espacio perfecto para descansar lejos del ruido pero a minutos de toda la acción en Retalhuleu. Disfruta de un ambiente privado, cómodo y pensado para tu total relajación tras recorrer Xetulul o Xocomil. Reserva hoy y vive una escapada inolvidable en Reu con la mejor ubicación y confort..</p>
+            <div class="host-info">
+                <!-- REEMPLAZA ESTE TEXTO POR TU BIENVENIDA Y DESCRIPCIÓN -->
+                <h2>Bienvenida y Anfitriones</h2>
+                <p>Escribe aquí tu mensaje de bienvenida, quiénes son los anfitriones y qué hace especial su atención en Arcadia Loft.</p>
+            </div>
         </div>
-    </div>
+    </section>
 
     <script>
-		/* =========================================================
-		   GALERÍA DE 3 PANELES (TOMA LOS NOMBRES DEL HTML + ROTACIÓN)
-		   ========================================================= */
-		const img1 = document.getElementById('img-panel-1');
-		const img2 = document.getElementById('img-panel-2');
-		const img3 = document.getElementById('img-panel-3');
-		const galeria = document.getElementById('galeria');
-		
-		// Toma automáticamente los src que ya pusiste en las 3 etiquetas <img> del HTML
-		// y agrega el resto de tus fotos si las tienes declaradas o listadas abajo.
-		// Si ya cambiaste los nombres en el HTML, aquí puedes poner exactamente esos mismos nombres:
-		const fotos = [
-		    img1 ? img1.getAttribute('src') : "Fachada.jpg",
-		    img2 ? img2.getAttribute('src') : "Cama-King.jpg",
-		    img3 ? img3.getAttribute('src') : "Habitacion.jpg",
-		    "Litera.jpg",
-		    "Baño.jpg",
-		    "baño-2.jpg",
-			"Comedor.jpg",
-			"Comedor-2.jpg"
-		].filter((ruta, index, self) => ruta && self.indexOf(ruta) === index);
-		
-		let indiceActual = 0;
-		let intervaloGaleria = null;
-		
-		function obtenerRutaFoto(indice) {
-		    const total = fotos.length;
-		    return fotos[((indice % total) + total) % total];
-		}
-		
-		function actualizarImagenes() {
-		    if (!img1 || !img2 || !img3 || fotos.length === 0) return;
-		
-		    img1.style.opacity = "0.6";
-		    img2.style.opacity = "0.6";
-		    img3.style.opacity = "0.6";
-		
-		    setTimeout(function () {
-		        img1.src = obtenerRutaFoto(indiceActual);
-		        img2.src = obtenerRutaFoto(indiceActual + 1);
-		        img3.src = obtenerRutaFoto(indiceActual + 2);
-		
-		        img1.style.opacity = "1";
-		        img2.style.opacity = "1";
-		        img3.style.opacity = "1";
-		    }, 220);
-		}
-		
-		function moverGaleria(direccion) {
-		    indiceActual += direccion;
-		    actualizarImagenes();
-		}
-		
-		function iniciarCarrusel() {
-		    pausarCarrusel();
-		    intervaloGaleria = setInterval(function () {
-		        moverGaleria(1);
-		    }, 4000);
-		}
-		
-		function pausarCarrusel() {
-		    if (intervaloGaleria) {
-		        clearInterval(intervaloGaleria);
-		        intervaloGaleria = null;
-		    }
-		}
-		
-		// Conecta las flechas y el hover sin depender de atributos inline en el HTML
-		const btnPrev = document.querySelector('.nav-prev');
-		const btnNext = document.querySelector('.nav-next');
-		
-		if (btnPrev) btnPrev.addEventListener('click', function () { moverGaleria(-1); });
-		if (btnNext) btnNext.addEventListener('click', function () { moverGaleria(1); });
-		
-		if (galeria) {
-		    galeria.addEventListener('mouseenter', pausarCarrusel);
-		    galeria.addEventListener('mouseleave', iniciarCarrusel);
-		}
-		
-		actualizarImagenes();
-		iniciarCarrusel();
-        /* --- 2. LÓGICA DEL MODAL --- */
-        function abrirModal() {
-            document.getElementById('modalBienvenida').style.display = 'flex';
+        /* =========================================================
+           GALERÍA DE 3 PANELES (TOMA LOS NOMBRES DEL HTML + ROTACIÓN)
+           ========================================================= */
+        const img1 = document.getElementById('img-panel-1');
+        const img2 = document.getElementById('img-panel-2');
+        const img3 = document.getElementById('img-panel-3');
+        const galeria = document.getElementById('galeria');
+
+        const fotos = [
+            img1 ? img1.getAttribute('src') : "Fachada.jpg",
+            img2 ? img2.getAttribute('src') : "Comedor.jpg",
+            img3 ? img3.getAttribute('src') : "Habitacion.jpg",
+            "Litera.jpg",
+            "Baño.jpg",
+            "baño-2.jpg",
+            "Comedor-2.jpg"
+        ].filter((ruta, index, self) => ruta && self.indexOf(ruta) === index);
+
+        let indiceActual = 0;
+        let intervaloGaleria = null;
+
+        function obtenerRutaFoto(indice) {
+            const total = fotos.length;
+            return fotos[((indice % total) + total) % total];
         }
 
-        function cerrarModal() {
-            document.getElementById('modalBienvenida').style.display = 'none';
+        function actualizarImagenes() {
+            if (!img1 || !img2 || !img3 || fotos.length === 0) return;
+
+            img1.style.opacity = "0.6";
+            img2.style.opacity = "0.6";
+            img3.style.opacity = "0.6";
+
+            setTimeout(function () {
+                img1.src = obtenerRutaFoto(indiceActual);
+                img2.src = obtenerRutaFoto(indiceActual + 1);
+                img3.src = obtenerRutaFoto(indiceActual + 2);
+
+                img1.style.opacity = "1";
+                img2.style.opacity = "1";
+                img3.style.opacity = "1";
+            }, 220);
         }
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('modalBienvenida');
-            if (event.target == modal) {
-                modal.style.display = "none";
+        function moverGaleria(direccion) {
+            indiceActual += direccion;
+            actualizarImagenes();
+        }
+
+        function iniciarCarrusel() {
+            pausarCarrusel();
+            intervaloGaleria = setInterval(function () {
+                moverGaleria(1);
+            }, 4000);
+        }
+
+        function pausarCarrusel() {
+            if (intervaloGaleria) {
+                clearInterval(intervaloGaleria);
+                intervaloGaleria = null;
             }
         }
 
-        };
-		/* =========================================================
-		   CALCULADORA DE PRECIO (HORARIO DE GUATEMALA - CST UTC-6)
-		   ========================================================= */
-		const PRECIO_NOCHE = 60;
-		const TARIFA_LIMPIEZA = 0;
-		const ZONA_HORARIA_GT = "America/Guatemala";
-		
-		const inputCheckin = document.getElementById('checkin');
-		const inputCheckout = document.getElementById('checkout');
-		const avisoFechas = document.getElementById('aviso-fechas');
-		
-		// Obtiene la fecha actual exacta en Guatemala (YYYY-MM-DD) sin depender del reloj UTC
-		function obtenerFechaHoyGuatemala() {
-		    const partes = new Intl.DateTimeFormat('en-CA', {
-		        timeZone: ZONA_HORARIA_GT,
-		        year: 'numeric',
-		        month: '2-digit',
-		        day: '2-digit'
-		    }).formatToParts(new Date());
-		
-		    const anio = partes.find(p => p.type === 'year').value;
-		    const mes = partes.find(p => p.type === 'month').value;
-		    const dia = partes.find(p => p.type === 'day').value;
-		
-		    return `${anio}-${mes}-${dia}`;
-		}
-		
-		// Convierte un texto YYYY-MM-DD a un objeto Date estable al mediodía local
-		function textoAFecha(valorTexto) {
-		    if (!valorTexto) return null;
-		    const [anio, mes, dia] = valorTexto.split('-').map(Number);
-		    return new Date(anio, mes - 1, dia, 12, 0, 0);
-		}
-		
-		// Suma (o resta) una cantidad de días a un texto YYYY-MM-DD
-		function sumarDias(valorTexto, dias) {
-		    const fecha = textoAFecha(valorTexto);
-		    if (!fecha) return "";
-		    fecha.setDate(fecha.getDate() + dias);
-		
-		    const anio = fecha.getFullYear();
-		    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
-		    const dia = String(fecha.getDate()).padStart(2, '0');
-		    return `${anio}-${mes}-${dia}`;
-		}
-		
-		// Inicializar llegada (mañana en GT) y salida (+2 noches)
-		const hoyGT = obtenerFechaHoyGuatemala();
-		const mananaGT = sumarDias(hoyGT, 1);
-		const salidaInicialGT = sumarDias(hoyGT, 3);
-		
-		inputCheckin.min = hoyGT;
-		inputCheckin.value = mananaGT;
-		inputCheckout.min = sumarDias(mananaGT, 1);
-		inputCheckout.value = salidaInicialGT;
-		
-		function calcularTotal() {
-		    const fechaEntrada = textoAFecha(inputCheckin.value);
-		    const fechaSalida = textoAFecha(inputCheckout.value);
-		
-		    if (!fechaEntrada || !fechaSalida) return;
-		
-		    const minSalidaTexto = sumarDias(inputCheckin.value, 1);
-		    inputCheckout.min = minSalidaTexto;
-		
-		    const msPorDia = 1000 * 60 * 60 * 24;
-		    let noches = Math.round((fechaSalida - fechaEntrada) / msPorDia);
-		
-		    if (noches < 1) {
-		        if (avisoFechas) avisoFechas.style.display = 'block';
-		        inputCheckout.value = minSalidaTexto;
-		        noches = 1;
-		    } else {
-		        if (avisoFechas) avisoFechas.style.display = 'none';
-		    }
-		
-		    const subtotal = noches * PRECIO_NOCHE;
-		    const total = subtotal + TARIFA_LIMPIEZA;
-		
-		    document.getElementById('detalle-noches').innerText =
-		        `$${PRECIO_NOCHE} USD x ${noches} ${noches === 1 ? 'noche' : 'noches'}`;
-		    document.getElementById('subtotal-noches').innerText = `$${subtotal} USD`;
-		    document.getElementById('total-final').innerText = `$${total} USD`;
-		}
-		
-		inputCheckin.addEventListener('change', calcularTotal);
-		inputCheckout.addEventListener('change', calcularTotal);
-		
-		calcularTotal();
+        if (galeria) {
+            galeria.addEventListener('mouseenter', pausarCarrusel);
+            galeria.addEventListener('mouseleave', iniciarCarrusel);
         }
 
+        actualizarImagenes();
+        iniciarCarrusel();
+
+        /* =========================================================
+           CALCULADORA DE PRECIO (HORARIO DE GUATEMALA - CST UTC-6)
+           ========================================================= */
+        const PRECIO_NOCHE = 60;
+        const TARIFA_LIMPIEZA = 0;
+        const ZONA_HORARIA_GT = "America/Guatemala";
+
+        const inputCheckin = document.getElementById('checkin');
+        const inputCheckout = document.getElementById('checkout');
+        const avisoFechas = document.getElementById('aviso-fechas');
+
+        function obtenerFechaHoyGuatemala() {
+            const partes = new Intl.DateTimeFormat('en-CA', {
+                timeZone: ZONA_HORARIA_GT,
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).formatToParts(new Date());
+
+            const anio = partes.find(p => p.type === 'year').value;
+            const mes = partes.find(p => p.type === 'month').value;
+            const dia = partes.find(p => p.type === 'day').value;
+
+            return `${anio}-${mes}-${dia}`;
+        }
+
+        function textoAFecha(valorTexto) {
+            if (!valorTexto) return null;
+            const [anio, mes, dia] = valorTexto.split('-').map(Number);
+            return new Date(anio, mes - 1, dia, 12, 0, 0);
+        }
+
+        function sumarDias(valorTexto, dias) {
+            const fecha = textoAFecha(valorTexto);
+            if (!fecha) return "";
+            fecha.setDate(fecha.getDate() + dias);
+
+            const anio = fecha.getFullYear();
+            const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+            const dia = String(fecha.getDate()).padStart(2, '0');
+            return `${anio}-${mes}-${dia}`;
+        }
+
+        const hoyGT = obtenerFechaHoyGuatemala();
+        const mananaGT = sumarDias(hoyGT, 1);
+        const salidaInicialGT = sumarDias(hoyGT, 3);
+
+        inputCheckin.min = hoyGT;
+        inputCheckin.value = mananaGT;
+        inputCheckout.min = sumarDias(mananaGT, 1);
+        inputCheckout.value = salidaInicialGT;
+
+        function calcularTotal() {
+            const fechaEntrada = textoAFecha(inputCheckin.value);
+            const fechaSalida = textoAFecha(inputCheckout.value);
+
+            if (!fechaEntrada || !fechaSalida) return;
+
+            const minSalidaTexto = sumarDias(inputCheckin.value, 1);
+            inputCheckout.min = minSalidaTexto;
+
+            const msPorDia = 1000 * 60 * 60 * 24;
+            let noches = Math.round((fechaSalida - fechaEntrada) / msPorDia);
+
+            if (noches < 1) {
+                if (avisoFechas) avisoFechas.style.display = 'block';
+                inputCheckout.value = minSalidaTexto;
+                noches = 1;
+            } else {
+                if (avisoFechas) avisoFechas.style.display = 'none';
+            }
+
+            const subtotal = noches * PRECIO_NOCHE;
+            const total = subtotal + TARIFA_LIMPIEZA;
+
+            document.getElementById('detalle-noches').innerText =
+                `$${PRECIO_NOCHE} USD x ${noches} ${noches === 1 ? 'noche' : 'noches'}`;
+            document.getElementById('subtotal-noches').innerText = `$${subtotal} USD`;
+            document.getElementById('total-final').innerText = `$${total} USD`;
+        }
+
+        inputCheckin.addEventListener('change', calcularTotal);
+        inputCheckout.addEventListener('change', calcularTotal);
+
+        calcularTotal();
+
+        /* =========================================================
+           ENVÍO DE RESERVA POR WHATSAPP
+           ========================================================= */
         function enviarReservaWhatsApp() {
             const checkin = document.getElementById('checkin').value;
             const checkout = document.getElementById('checkout').value;
-            const huespedes = document.getElementById('huespedes').value;
-            const total = document.getElementById('total-final').innerText;
-
             const telefono = "50245143819";
-            const mensaje = `Hola! Me gustaría reservar Arcadia Loft:%0A- Llegada: ${checkin}%0A- Salida: ${checkout}%0A- Huéspedes: ${huespedes}%0A- Total estimado: ${total}`;
-            
-            window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
-        }
+            const mensaje = `Hola, estoy interesado en reservar en las fechas de ${checkin} para ${checkout} ¿Esta fecha esta disponible?`;
 
-		function enviarReservaWhatsApp() {
-		    const checkin = document.getElementById('checkin').value;
-		    const checkout = document.getElementById('checkout').value;
-		    const telefono = "50245143819";
-		    const mensaje = `Hola, estoy interesado en reservar en las fechas de ${checkin} para ${checkout} ¿Esta fecha esta disponible?`;
-		
-		    window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
-		}
+            window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
     </script>
 </body>
 </html>
