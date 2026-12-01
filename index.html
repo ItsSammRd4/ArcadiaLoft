@@ -529,7 +529,7 @@
                 </div>
 				<div class="feature-item">
                     <h4>🍹 Frigobar</h4>
-                    <p>Frigobar para mantener bebidas frias.</p>
+                    <p>Frigobar para mantener bebidas frias y alimentos refrigerados.</p>
                 </div>
                 <div class="feature-item">
                     <h4>🚿 Baño Privado con Espejo LED</h4>
@@ -542,6 +542,10 @@
                 <div class="feature-item">
                     <h4>🔑 Cerradura Inteligente</h4>
                     <p>Coordinación ágil por WhatsApp para tu llegada y estancia, con llave de acceso.</p>
+                </div>
+				 <div class="feature-item">
+                    <h4>⭐ Ubicación</h4>
+                    <p>Ubicados cerca de Hostales del IRTRA, Xetulul, Xocomil, Pollo Campero, Subway, Dollarcity, Cafe Barista y más.</p>
                 </div>
             </div>
 
@@ -581,26 +585,10 @@
                         <option value="4 huéspedes">4 huéspedes</option>
                     </select>
                 </div>
-
-				<div class="price-summary">
-                    <div>
-                        <span id="detalle-noches">$60 USD x 2 noches</span>
-                        <span id="subtotal-noches">$120 USD</span>
-                    </div>
-                    <div>
-                        <span>Tarifa de limpieza</span>
-                        <span style="color: #25D366; font-weight: 600;">$10 USD (Solicitar*)</span>
-                    </div>
-                    <div class="total-row">
-                        <span>Total estimado</span>
-                        <span id="total-final">$120 USD + Limpieza*</span>
-                    </div>
-                </div>
-
-
+				
                 <div class="price-summary">
                     <div>
-                        <span id="detalle-noches">$60 USD x noches</span>
+                        <span id="detalle-noches">$60 USD x noche</span>
                     </div>
                     <div>
                         <span>Tarifa de limpieza</span>
@@ -608,7 +596,7 @@
                     </div>
                 </div>
 
-                <button class="btn btn-reserva" style="width: 100%; padding: 14px;" onclick="enviarReservaWhatsApp()">
+                <button class="btn btn-reserva" style="width: 100%; padding: 14px;">
                     Reservar por WhatsApp con estas fechas
                 </button>
             </div>
@@ -852,6 +840,15 @@
             
             window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
         }
+
+		function enviarReservaWhatsApp() {
+		    const checkin = document.getElementById('checkin').value;
+		    const checkout = document.getElementById('checkout').value;
+		    const telefono = "50245143819";
+		    const mensaje = `Hola, estoy interesado en reservar en las fechas de ${checkin} para ${checkout} ¿Esta fecha esta disponible?`;
+		
+		    window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+		}
     </script>
 </body>
 </html>
