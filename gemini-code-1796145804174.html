@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcadia Loft - Tu Estancia Ideal</title>
+    <style>
+        :root {
+            --color-primario: #111111;
+            --color-primario-hover: #333333;
+            --color-whatsapp: #25D366;
+            --color-whatsapp-hover: #1ebe5d;
+            --color-oscuro: #222222;
+            --color-gris: #717171;
+            --color-fondo: #ffffff;
+            --color-suave: #f8f9fa;
+            --borde-redondeado: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-oscuro);
+            line-height: 1.6;
+        }
+
+        /* 1. ENCABEZADO ANCHO */
+        header {
+            width: 100%;
+            padding: 12px 5%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo img {
+            height: 58px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .header-center {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-right {
+            width: 160px;
+            display: flex;
+            justify-content: flex-end;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-oscuro);
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: var(--borde-redondeado);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-bienvenida {
+            background-color: #f7f7f7;
+            color: var(--color-oscuro);
+            border: 1px solid #dddddd;
+        }
+
+        .btn-reserva {
+            background-color: var(--color-primario);
+            color: white;
+        }
+        .btn-reserva:hover { background-color: var(--color-primario-hover); }
+
+        .btn-whatsapp {
+            background-color: var(--color-whatsapp);
+            color: white;
+        }
+        .btn-whatsapp:hover { background-color: var(--color-whatsapp-hover); }
+
+        /* 2. GALERÍA DIVIDIDA EN 3 + CONTROLES + PRECIO */
+        .hero-gallery {
+            position: relative;
+            width: 100%;
+            height: 75vh;
+            min-height: 500px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background-color: #141414;
+            overflow: hidden;
+        }
+
+        .gallery-panel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .gallery-panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s ease, opacity 0.35s ease;
+        }
+
+        .gallery-panel:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-oscuro);
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 15;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .gallery-nav:hover {
+            background: #ffffff;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .nav-prev { left: 20px; }
+        .nav-next { right: 20px; }
+
+        /* Anuncio central del precio con calificación */
+        .price-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 25px 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.85);
+            min-width: 295px;
+        }
+
+        .rating-pill {
+            display: inline-block;
+            background-color: #f2f2f2;
+            color: var(--color-oscuro);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .price-badge h2 {
+            font-size: 2.3rem;
+            color: var(--color-oscuro);
+            margin-bottom: 4px;
+        }
+
+        .price-badge p {
+            font-size: 0.9rem;
+            color: var(--color-gris);
+        }
+
+        /* 3. CONTENIDO DIVIDIDO EN 2 MITADES */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+            color: var(--color-oscuro);
+        }
+
+        .subtitle {
+            color: var(--color-gris);
+            margin-bottom: 25px;
+        }
+
+        /* Características */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .feature-item {
+            background: var(--color-suave);
+            padding: 16px;
+            border-radius: var(--borde-redondeado);
+            border: 1px solid #eeeeee;
+        }
+
+        .feature-item h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-item p {
+            font-size: 0.88rem;
+            color: var(--color-gris);
+        }
+
+        /* Reglas de la casa */
+        .rules-box {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: var(--borde-redondeado);
+            padding: 20px;
+            margin-bottom: 35px;
+        }
+
+        .rules-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .rules-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            list-style: none;
+            font-size: 0.92rem;
+            color: #444;
+        }
+
+        /* Reseñas de Huéspedes */
+        .reviews-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .review-card {
+            background: var(--color-suave);
+            padding: 18px;
+            border-radius: var(--borde-redondeado);
+            margin-bottom: 12px;
+            border-left: 4px solid var(--color-primario);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        .review-card p {
+            font-size: 0.9rem;
+            color: #444;
+            font-style: italic;
+        }
+
+        /* COLUMNA DERECHA: RESERVACIÓN + MAPA */
+        .booking-card {
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+            margin-bottom: 35px;
+        }
+
+        .booking-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .price-summary {
+            background: var(--color-suave);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .price-summary div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .price-summary .total-row {
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            margin-top: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--color-oscuro);
+        }
+
+        /* Mapa */
+        .map-container {
+            width: 100%;
+            height: 360px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        .poi-list {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .poi-tag {
+            background-color: #f0f2f5;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* MODAL BIENVENIDA / ANFITRIONES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            max-width: 580px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--color-gris);
+        }
+
+        .host-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .host-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-primario);
+        }
+
+        .modal-content h3 {
+            color: var(--color-primario);
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 950px) {
+            header { flex-direction: column; gap: 12px; }
+            .header-right { display: none; }
+            .hero-gallery { grid-template-columns: 1fr; height: 85vh; }
+            .main-content { grid-template-columns: 1fr; }
+            .features-grid, .rules-list, .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="header-left">
+            <a href="#" class="logo">
+                <img src="LOGO.jpg" alt="Arcadia Loft Logo">
+            </a>
+            <button class="btn btn-bienvenida" onclick="abrirModal()">
+                👋 Bienvenida y Anfitriones
+            </button>
+        </div>
+
+        <div class="header-center">
+            <a href="#seccion-reserva" class="btn btn-reserva">📅 Reservar Ahora</a>
+            <a href="https://wa.me/50245143819?text=Hola,%20quisiera%20más%20información%20sobre%20Arcadia%20Loft" target="_blank" class="btn btn-whatsapp">
+                💬 WhatsApp Directo
+            </a>
+        </div>
+
+        <div class="header-right">
+            ⭐ 4.96 · Arcadia Loft
+        </div>
+    </header>
+
+    <!-- GALERÍA DE 3 PANELES + FLECHAS + PRECIO -->
+    <section class="hero-gallery" id="galeria" onmouseenter="pausarCarrusel()" onmouseleave="iniciarCarrusel()">
+        <button class="gallery-nav nav-prev" onclick="moverGaleria(-1)" title="Anterior">&#10094;</button>
+        
+        <div class="gallery-panel">
+            <img id="img-panel-1" src="Fachada.jpg" alt="Fachada Arcadia Loft">
+        </div>
+        <div class="gallery-panel">
+            <img id="img-panel-2" src="Comedor.jpg" alt="Comedor y aire acondicionado Arcadia Loft">
+        </div>
+        <div class="gallery-panel">
+            <img id="img-panel-3" src="Habitacion.jpg" alt="Habitación principal Arcadia Loft">
+        </div>
+
+        <button class="gallery-nav nav-next" onclick="moverGaleria(1)" title="Siguiente">&#10095;</button>
+
+        <!-- Anuncio central de precio -->
+        <div class="price-badge">
+            <span class="rating-pill">⭐ 4.96 · Arcadia Loft</span>
+            <h2>$60 USD <small style="font-size: 1rem; font-weight: normal;">/ noche</small></h2>
+            <p>Sin tarifa de limpieza • Cancelación gratuita 48h antes</p>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL DIVIDIDO -->
+    <main class="main-content">
+        
+        <!-- MITAD IZQUIERDA: CARACTERÍSTICAS, REGLAS Y RESEÑAS -->
+        <div>
+            <h2 class="section-title">Arcadia Loft · Alojamiento entero</h2>
+            <p class="subtitle">Espacio cómodo, climatizado y listo para recibirte con familia o amigos</p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4>🛏️ Cama Matrimonial y Litera</h4>
+                    <p>Espacios listos con ropa de cama limpia y lámparas de noche.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>❄️ Aire Acondicionado y TV</h4>
+                    <p>Climatización fresca en el área social y televisor de pared.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🍽️ Comedor y Microondas</h4>
+                    <p>Mesa de madera para 4 personas con microondas y área práctica.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🚿 Baño Privado con Espejo LED</h4>
+                    <p>Ducha con cortina, lavamanos con espejo iluminado y repisas.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🚗 Acceso y Portón Amplio</h4>
+                    <p>Entrada definida y espacio exterior con portón de seguridad.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔑 Atención Directa</h4>
+                    <p>Coordinación ágil por WhatsApp para tu llegada y estancia.</p>
+                </div>
+            </div>
+
+            <!-- Reglas de la casa -->
+            <div class="rules-box">
+                <h3>📋 Información importante y reglas de Arcadia Loft</h3>
+                <ul class="rules-list">
+                    <li>🕒 <strong>Check-in:</strong> A partir de las 3:00 PM</li>
+                    <li>🕚 <strong>Check-out:</strong> Antes de las 11:00 AM</li>
+                    <li>🚭 <strong>No fumar</strong> en áreas interiores</li>
+                    <li>🐾 <strong>Mascotas:</strong> Consultar previamente</li>
+                    <li>🤫 <strong>Horas de silencio:</strong> 10:00 PM - 7:00 AM</li>
+                    <li>🎉 <strong>No se permiten</strong> fiestas o eventos</li>
+                </ul>
+            </div>
+
+            <!-- Reseñas -->
+            <div class="reviews-section">
+                <h3>💬 Lo que dicen nuestros huéspedes</h3>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span>Andrea M. · Ciudad de Guatemala</span>
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p>"Excelente relación calidad-precio. El aire acondicionado funciona de maravilla, todo súper limpio y muy cerca de los parques y comercios."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span>Carlos R. · Quetzaltenango</span>
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p>"Muy buena ubicación para moverse en Mazatenango e ir hacia los parques del IRTRA o la playa. La atención por WhatsApp fue inmediata."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MITAD DERECHA: CALCULADORA DE RESERVA + MAPA -->
+        <div>
+            <!-- Formulario de Reservación -->
+            <div class="booking-card" id="seccion-reserva">
+                <h3>🗓️ Calcula tu estancia y reserva</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkin">Llegada</label>
+                        <input type="date" id="checkin" onchange="calcularTotal()">
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout">Salida</label>
+                        <input type="date" id="checkout" onchange="calcularTotal()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="huespedes">Huéspedes</label>
+                    <select id="huespedes">
+                        <option value="1 huésped">1 huésped</option>
+                        <option value="2 huéspedes" selected>2 huéspedes</option>
+                        <option value="3 huéspedes">3 huéspedes</option>
+                        <option value="4 huéspedes">4 huéspedes</option>
+                        <option value="5 huéspedes">5 huéspedes</option>
+                        <option value="6 huéspedes">6 huéspedes</option>
+                    </select>
+                </div>
+
+                <div class="price-summary">
+                    <div>
+                        <span id="detalle-noches">$60 USD x 2 noches</span>
+                        <span id="subtotal-noches">$120 USD</span>
+                    </div>
+                    <div>
+                        <span>Tarifa de limpieza</span>
+                        <span style="color: #25D366; font-weight: 600;">$0 USD (Incluida)</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Total estimado</span>
+                        <span id="total-final">$120 USD</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-reserva" style="width: 100%; padding: 14px;" onclick="enviarReservaWhatsApp()">
+                    Reservar por WhatsApp con estas fechas
+                </button>
+            </div>
+
+            <!-- Mapa con tu ubicación exacta -->
+            <h2 class="section-title">📍 Ubicación y Lugares de Interés</h2>
+            <p class="subtitle">Ubicación estratégica en Mazatenango, cerca de comercios y destinos turísticos.</p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d3860.753856238045!2d-91.60096213720107!3d14.613092949163908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m0!4m3!3m2!1d14.612127442007772!2d-91.60298988721847!5e0!3m2!1ses!2sgt!4v1796080195693!5m2!1ses!2sgt" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+            </div>
+            <div class="poi-list">
+                <span class="poi-tag">🏛️ Centro de Mazatenango (15 min)</span>
+                <span class="poi-tag">🎢 Parques IRTRA Retalhuleu (25 min)</span>
+                <span class="poi-tag">🏖️ Playa Tulate / Champerico (45 min)</span>
+                <span class="poi-tag">🛒 Supermercados y restaurantes (10 min)</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL DE BIENVENIDA: ANFITRIONES, MISIÓN Y VISIÓN -->
+    <div id="modalBienvenida" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <div class="host-header">
+                <img src="LOGO.jpg" alt="Arcadia Loft" class="host-avatar" style="object-fit: contain; background: #fff; padding: 4px;">
+                <div>
+                    <h2 style="font-size: 1.4rem;">¡Bienvenidos a Arcadia Loft!</h2>
+                    <p style="color: var(--color-gris); font-size: 0.9rem;">Atención personalizada · Respuesta rápida por WhatsApp</p>
+                </div>
+            </div>
+            <p>Creamos Arcadia Loft pensando en brindarte un espacio moderno, cómodo y tranquilo durante tu visita a nuestra región.</p>
+            
+            <h3>🎯 Nuestra Misión</h3>
+            <p>Brindar a cada viajero un refugio acogedor, seguro y accesible donde puedan sentirse como en casa mientras disfrutan de los atractivos turísticos y culturales de la zona.</p>
+            
+            <h3>🌟 Nuestra Visión</h3>
+            <p>Ser el alojamiento favorito de familias y viajeros que buscan hospitalidad genuina y descanso de calidad, convirtiendo cada visita en un recuerdo inolvidable.</p>
+        </div>
+    </div>
+
+    <script>
+        /* --- 1. LÓGICA DE LA GALERÍA CON TUS FOTOS --- */
+        const fotos = [
+	    "Cama-King".jpg",
+            "Fachada.jpg",
+            "Comedor.jpg",
+            "Habitacion.jpg",
+            "Litera.jpg",
+            "Espejo.jpg",
+            "baño.jpg",
+	    "Baño-2.jpg",
+	    "Comedor-2",
+        ];
+
+        let indiceActual = 0;
+        let intervaloGaleria;
+
+        function actualizarImagenes() {
+            const img1 = document.getElementById('img-panel-1');
+            const img2 = document.getElementById('img-panel-2');
+            const img3 = document.getElementById('img-panel-3');
+
+            img1.style.opacity = 0.65;
+            img2.style.opacity = 0.65;
+            img3.style.opacity = 0.65;
+
+            setTimeout(() => {
+                const total = fotos.length;
+                img1.src = fotos[((indiceActual % total) + total) % total];
+                img2.src = fotos[(((indiceActual + 1) % total) + total) % total];
+                img3.src = fotos[(((indiceActual + 2) % total) + total) % total];
+
+                img1.style.opacity = 1;
+                img2.style.opacity = 1;
+                img3.style.opacity = 1;
+            }, 250);
+        }
+
+        function moverGaleria(direccion) {
+            indiceActual += direccion;
+            actualizarImagenes();
+        }
+
+        function iniciarCarrusel() {
+            intervaloGaleria = setInterval(() => moverGaleria(1), 4000);
+        }
+
+        function pausarCarrusel() {
+            clearInterval(intervaloGaleria);
+        }
+
+        iniciarCarrusel();
+
+        /* --- 2. LÓGICA DEL MODAL --- */
+        function abrirModal() {
+            document.getElementById('modalBienvenida').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalBienvenida').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalBienvenida');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        /* --- 3. CALCULADORA DE RESERVACIÓN ($60/noche, $0 limpieza) --- */
+        const PRECIO_NOCHE = 60;
+        const TARIFA_LIMPIEZA = 0;
+
+        window.onload = function() {
+            const hoy = new Date();
+            const manana = new Date(hoy);
+            manana.setDate(hoy.getDate() + 1);
+            const salida = new Date(hoy);
+            salida.setDate(hoy.getDate() + 3);
+
+            document.getElementById('checkin').valueAsDate = manana;
+            document.getElementById('checkout').valueAsDate = salida;
+            calcularTotal();
+        };
+
+        function calcularTotal() {
+            const checkin = new Date(document.getElementById('checkin').value);
+            const checkout = new Date(document.getElementById('checkout').value);
+
+            let noches = Math.round((checkout - checkin) / (1000 * 60 * 60 * 24));
+            if (isNaN(noches) || noches < 1) {
+                noches = 1;
+            }
+
+            const subtotal = noches * PRECIO_NOCHE;
+            const total = subtotal + TARIFA_LIMPIEZA;
+
+            document.getElementById('detalle-noches').innerText = `$${PRECIO_NOCHE} USD x ${noches} ${noches === 1 ? 'noche' : 'noches'}`;
+            document.getElementById('subtotal-noches').innerText = `$${subtotal} USD`;
+            document.getElementById('total-final').innerText = `$${total} USD`;
+        }
+
+        function enviarReservaWhatsApp() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const huespedes = document.getElementById('huespedes').value;
+            const total = document.getElementById('total-final').innerText;
+
+            const telefono = "50245143819";
+            const mensaje = `Hola! Me gustaría reservar Arcadia Loft:%0A- Llegada: ${checkin}%0A- Salida: ${checkout}%0A- Huéspedes: ${huespedes}%0A- Total estimado: ${total}`;
+            
+            window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+        }
+    </script>
+</body>
+</html>
