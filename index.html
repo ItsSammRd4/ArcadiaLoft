@@ -226,6 +226,7 @@
             padding: 60px 5%;
             max-width: 1400px;
             margin: 0 auto;
+            align-items: start;
         }
 
         h2.section-title {
@@ -270,7 +271,7 @@
             border: 1px solid #e5e5e5;
             border-radius: var(--borde-redondeado);
             padding: 20px;
-            margin-bottom: 35px;
+            margin-bottom: 28px;
         }
 
         .rules-box h3 {
@@ -286,6 +287,148 @@
             font-size: 0.92rem;
             color: #444;
         }
+
+        /* ÁLBUM DE FOTOS ALINEADO CON EL MINIMAPA */
+        .album-box {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .album-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .album-header h3 {
+            font-size: 1.3rem;
+            color: var(--color-oscuro);
+        }
+
+        .album-header span {
+            font-size: 0.85rem;
+            color: var(--color-gris);
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .album-thumb {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #ececec;
+            background-color: #f2f2f2;
+            padding: 0;
+        }
+
+        .album-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .album-thumb:hover img {
+            transform: scale(1.06);
+            filter: brightness(0.92);
+        }
+
+        /* VISOR EN GRANDE (LIGHTBOX) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 920px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            background: #111;
+        }
+
+        .lightbox-caption {
+            color: #ffffff;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 26px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
 
         /* COLUMNA DERECHA: RESERVACIÓN + MAPA */
         .booking-card {
@@ -433,6 +576,13 @@
             .hosts-container { grid-template-columns: 1fr; }
             .host-actions { justify-content: flex-start; }
         }
+
+        @media (max-width: 600px) {
+            .album-grid { grid-template-columns: repeat(2, 1fr); }
+            .lightbox-btn { width: 38px; height: 38px; font-size: 1.1rem; }
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -483,7 +633,7 @@
     <!-- CONTENIDO PRINCIPAL DIVIDIDO -->
     <main class="main-content">
         
-        <!-- MITAD IZQUIERDA: CARACTERÍSTICAS Y REGLAS -->
+        <!-- MITAD IZQUIERDA: CARACTERÍSTICAS, REGLAS Y ÁLBUM DE FOTOS -->
         <div>
             <h2 class="section-title">Arcadia Loft · Alojamiento entero</h2>
             <p class="subtitle">Espacio cómodo, climatizado y listo para recibirte con familia o amigos</p>
@@ -532,6 +682,15 @@
                     <li>🚭 <strong>No fumar</strong> en áreas interiores</li>
                     <li>🐾 <strong>Mascotas:</strong> No se permiten</li>
                 </ul>
+            </div>
+
+            <!-- Álbum de fotos con vista en grande -->
+            <div class="album-box" id="album-fotos">
+                <div class="album-header">
+                    <h3>🖼️ Álbum de fotos</h3>
+                    <span>Toca cualquier foto para verla en grande</span>
+                </div>
+                <div class="album-grid" id="album-grid"></div>
             </div>
         </div>
             
@@ -636,9 +795,20 @@
         </div>
     </section>
 
+    <!-- VISOR EN GRANDE PARA EL ÁLBUM DE FOTOS -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del álbum de fotos">
+        <button type="button" class="lightbox-close" id="lightbox-close" title="Cerrar">&times;</button>
+        <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" title="Foto anterior">&#10094;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Foto ampliada de Arcadia Loft">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+        <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" title="Siguiente foto">&#10095;</button>
+    </div>
+
     <script>
         /* =========================================================
-           GALERÍA DE 3 PANELES (TOMA LOS NOMBRES DEL HTML + ROTACIÓN)
+           GALERÍA DE 3 PANELES + ÁLBUM EN GRANDE (LIGHTBOX)
            ========================================================= */
         const img1 = document.getElementById('img-panel-1');
         const img2 = document.getElementById('img-panel-2');
@@ -704,6 +874,80 @@
             galeria.addEventListener('mouseenter', pausarCarrusel);
             galeria.addEventListener('mouseleave', iniciarCarrusel);
         }
+
+        /* Construcción del Álbum de fotos con las mismas imágenes */
+        const albumGrid = document.getElementById('album-grid');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        let indiceLightbox = 0;
+
+        function formatearNombreFoto(ruta) {
+            const limpio = ruta.split('/').pop().replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+            return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+        }
+
+        function abrirLightbox(indice) {
+            if (!fotos.length) return;
+            const total = fotos.length;
+            indiceLightbox = ((indice % total) + total) % total;
+            const ruta = fotos[indiceLightbox];
+            lightboxImg.src = ruta;
+            lightboxImg.alt = formatearNombreFoto(ruta);
+            lightboxCaption.textContent = `${formatearNombreFoto(ruta)} (${indiceLightbox + 1} / ${total})`;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function cambiarFotoLightbox(direccion) {
+            abrirLightbox(indiceLightbox + direccion);
+        }
+
+        if (albumGrid) {
+            fotos.forEach(function (ruta, idx) {
+                const btnThumb = document.createElement('button');
+                btnThumb.type = 'button';
+                btnThumb.className = 'album-thumb';
+                btnThumb.title = `Ver ${formatearNombreFoto(ruta)} en grande`;
+                btnThumb.addEventListener('click', function () {
+                    abrirLightbox(idx);
+                });
+
+                const imgThumb = document.createElement('img');
+                imgThumb.src = ruta;
+                imgThumb.alt = formatearNombreFoto(ruta);
+                imgThumb.loading = 'lazy';
+
+                btnThumb.appendChild(imgThumb);
+                albumGrid.appendChild(btnThumb);
+            });
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', cerrarLightbox);
+        document.getElementById('lightbox-prev').addEventListener('click', function () {
+            cambiarFotoLightbox(-1);
+        });
+        document.getElementById('lightbox-next').addEventListener('click', function () {
+            cambiarFotoLightbox(1);
+        });
+
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                cerrarLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') cerrarLightbox();
+            if (e.key === 'ArrowLeft') cambiarFotoLightbox(-1);
+            if (e.key === 'ArrowRight') cambiarFotoLightbox(1);
+        });
 
         actualizarImagenes();
         iniciarCarrusel();
